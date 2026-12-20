@@ -1,6 +1,6 @@
 # k-mem-shared
 
-K1018 · 共享内存段 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K1018 · 共享内存段 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 共享内存段借用管理器，支持多读者共享借用与独占写者借用，禁止读写别名冲突与越界切片。
 
@@ -11,7 +11,7 @@ K1018 · 共享内存段 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import mem_shared;`：
 
 ```sh
-k add kense-labs/k-mem-shared --version "^0.1.0"
+k add kense-labs/k-mem-shared --version "^0.1.1"
 k lock
 k audit
 ```
