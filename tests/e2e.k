@@ -14,5 +14,10 @@ fn main() {
     assert(mem_shared::release_view(seg, r1) == 0 && mem_shared::release_view(seg, r2) == 0);
     let w_ok = mem_shared::borrow_range(seg, 0, 64, true);
     assert(w_ok.ok && seg.writer_active);
+    let oob = mem_shared::borrow_range(seg, 60, 16, false);
+    assert(!oob.ok && oob.rc == 1);
+    let r_conflict = mem_shared::borrow_range(seg, 0, 8, false);
+    assert(!r_conflict.ok && r_conflict.rc == 2);
+    assert(mem_shared::release_view(seg, w_ok) == 0 && !seg.writer_active);
     print("E2E OK");
 }

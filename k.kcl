@@ -1,6 +1,6 @@
 package {
     name = "mem_shared"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K1018 K 共享内存段 (系统互操作 / 内存管理)"
