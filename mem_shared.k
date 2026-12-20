@@ -1,7 +1,7 @@
 namespace mem_shared;
 
 import std;
-import .internal.core;
+import .internal.mem_shared_core;
 
 struct SharedSegment {
     size:          i64  = 64,
@@ -24,7 +24,7 @@ fn shared_diagnostic(rc: i64) -> const u8[:] {
 }
 
 fn borrow_range(s: SharedSegment&, offset: i64, len: i64, writable: bool) -> BorrowView {
-    if !core::range_fits(s.size, offset, len) {
+    if !mem_shared_core::range_fits(s.size, offset, len) {
         return BorrowView { ok: false, rc: 1, .. };
     }
     if writable && (s.readers > 0 || s.writer_active) {

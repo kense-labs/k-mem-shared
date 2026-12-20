@@ -1,4 +1,4 @@
-namespace core;
+namespace mem_shared_core;
 
 import std;
 
