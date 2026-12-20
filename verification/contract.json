@@ -1,0 +1,8 @@
+{
+  "scope": "共享内存段借用管理器，支持多读者共享借用与独占写者借用，禁止读写别名冲突与越界切片。",
+  "domain": "已有读者数 0..2、写锁状态 0..1、请求模式读/写及区间合法性共 48 组借用校验。",
+  "mutant": [
+    "    if writable && (s.readers > 0 || s.writer_active) {",
+    "    if writable && s.writer_active {"
+  ]
+}
