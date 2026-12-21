@@ -17,13 +17,13 @@ struct BorrowView {
     writable: bool = false,
 }
 
-fn shared_diagnostic(rc: i64) -> const u8[:] {
+inline fn shared_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     if rc == 1 { return "borrow range out of bounds"; }
     return "aliasing conflict on shared memory segment";
 }
 
-fn borrow_range(s: SharedSegment&, offset: i64, len: i64, writable: bool) -> BorrowView {
+inline fn borrow_range(s: SharedSegment&, offset: i64, len: i64, writable: bool) -> BorrowView {
     if !mem_shared_core::range_fits(s.size, offset, len) {
         return BorrowView { ok: false, rc: 1, .. };
     }
@@ -41,7 +41,7 @@ fn borrow_range(s: SharedSegment&, offset: i64, len: i64, writable: bool) -> Bor
     return BorrowView { ok: true, rc: 0, offset: offset, len: len, writable: writable };
 }
 
-fn release_view(s: SharedSegment&, v: BorrowView) -> i64 {
+inline fn release_view(s: SharedSegment&, v: BorrowView) -> i64 {
     if !v.ok { return 1; }
     if v.writable {
         if !s.writer_active { return 2; }

@@ -2,6 +2,6 @@ namespace mem_shared_core;
 
 import std;
 
-fn range_fits(total: i64, off: i64, len: i64) -> bool {
+inline fn range_fits(total: i64, off: i64, len: i64) -> bool {
     return off >= 0 && len > 0 && off <= total && len <= total - off;
 }
